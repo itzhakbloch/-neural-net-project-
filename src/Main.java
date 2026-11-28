@@ -13,9 +13,13 @@ public class Main {
         double[] a = { 0.5, 0.6 };
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         double[] out = test.predict(a);
         printArray(out);
     }
+=======
+     
+>>>>>>> Stashed changes
 =======
      
 >>>>>>> Stashed changes
