@@ -10,21 +10,26 @@ public class Main {
     public static void main(String[] args) {
 
         NeuralNetwork test = new NeuralNetwork(2, 4, 1);
-        double[] a = { 0.5, 0.6 };
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-        double[] out = test.predict(a);
-        printArray(out);
+        double[][] inputs = { { 0, 0 }, { 0, 1 }, { 1, 0 }, { 1, 1 } };
+        double[][] targets = { { 0 }, { 1 }, { 1 }, { 0 } };
+
+        System.out.println("Before training:");
+        for (int i = 0; i < 4; i++) {
+            double out[] = test.predict(inputs[i]);
+
+            printArray(out);
+        }
+        
+        for (int i = 0; i < 50000; i++){
+            int index = (int) (Math.random() * 4);
+            test.train(inputs[index], targets[index]);
+        }
+        System.out.println("After training:");
+        for (int i = 0; i < 4; i++) {
+            double out[] = test.predict(inputs[i]);
+
+            printArray(out);
+        }
     }
-=======
-     
->>>>>>> Stashed changes
-=======
-     
->>>>>>> Stashed changes
-=======
-     
->>>>>>> Stashed changes
 
 }
