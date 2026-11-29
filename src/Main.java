@@ -7,6 +7,14 @@ public class Main {
         System.out.println();
     }
 
+    public static String saveArray(double[] arr) {
+        String save = "";
+        for (int i = 0; i < arr.length; i++) {
+            save += arr[i] + " ";
+        }
+        return save;
+    }
+
     public static void main(String[] args) {
 
         NeuralNetwork test = new NeuralNetwork(2, 4, 1);
@@ -15,15 +23,17 @@ public class Main {
 
         System.out.println("Before training:");
         for (int i = 0; i < 4; i++) {
+
             double out[] = test.predict(inputs[i]);
 
             printArray(out);
         }
-        
-        for (int i = 0; i < 50000; i++){
+
+        for (int i = 0; i < 500000; i++) {
             int index = (int) (Math.random() * 4);
             test.train(inputs[index], targets[index]);
         }
+        ;
         System.out.println("After training:");
         for (int i = 0; i < 4; i++) {
             double out[] = test.predict(inputs[i]);
