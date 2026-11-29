@@ -9,12 +9,14 @@ public class SimpleServer {
             System.out.println("Handled by: " + Thread.currentThread().getName());
             BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
             String requestLine = in.readLine();
-            if (requestLine.isEmpty()) {
+            if (requestLine == null || requestLine.isEmpty()) {
+                client.close();
                 return;
             }
             System.out.println(requestLine);
             String[] parts = requestLine.split(" ");
-            if (parts.length < 1) {
+            if (parts.length <= 1) {
+                client.close();
                 return;
             }
             String path = parts[1];
@@ -23,7 +25,6 @@ public class SimpleServer {
             do {
                 line = in.readLine();
                 System.out.println(line);
-                line = in.readLine();
             } while (line != null && !line.isEmpty());
             String status;
             String body;
