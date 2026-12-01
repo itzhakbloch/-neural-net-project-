@@ -8,10 +8,14 @@ public class Main {
     }
 
     public static String saveArray(double[] arr) {
-        String save = "";
+        String save = "[";
         for (int i = 0; i < arr.length; i++) {
-            save += arr[i] + " ";
+            save += arr[i] + ", ";
         }
+        if (save.length() > 2) {
+            save = save.substring(0, save.length() - 2);
+        }
+        save += "]";
         return save;
     }
 
