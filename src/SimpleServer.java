@@ -62,6 +62,11 @@ public class SimpleServer {
                         contentType = "application/json";
                     }
                 }
+            } else if (path.equals("/train")) {
+                double[] history = trainWithHistory();
+                status = "200 OK";
+                contentType = "application/json";
+                body = "{\"loss\":" + Main.saveArray(history) + "}";
             } else {
                 status = "404 Not Found";
                 body = "404 - Page Not Found";
@@ -71,6 +76,7 @@ public class SimpleServer {
                     + "Content-Type: "
                     + contentType
                     + "\r\n"
+                    + "Access-Control-Allow-Origin: *\r\n"
                     + "Content-Length: "
                     + body.getBytes().length
                     + "\r\n\r\n"
@@ -84,20 +90,41 @@ public class SimpleServer {
         } catch (IOException e) {
             System.out.println("Client error: " + e.getMessage());
         }
+
+    }
+
+    private static synchronized double[] trainWithHistory() {
+        double[][] inputs = { { 0, 0 }, { 0, 1 }, { 1, 0 }, { 1, 1 } };
+        double[][] targets = { { 0 }, { 1 }, { 1 }, { 0 } };
+        nn = new NeuralNetwork(2, 4, 1);
+        double[] lossHistory = new double[50];
+        for (int i = 0; i < 50; i++) {
+            for (int j = 0; j < 1000; j++) {
+                int index = (int) (Math.random() * 4);
+                nn.train(inputs[index], targets[index]);
+            }
+            double save = 0;
+            for (int j = 0; j <= 3; j++) {
+                double diff = targets[j][0] - nn.predict(inputs[j])[0];
+                diff *= diff;
+                save += diff;
+            }
+            lossHistory[i] = save / 4;
+        }
+        return lossHistory;
     }
 
     public static void main(String[] args) throws IOException {
         System.out.println("Waiting for connection...");
-        double[][] inputs = { { 0, 0 }, { 0, 1 }, { 1, 0 }, { 1, 1 } };
-        double[][] targets = { { 0 }, { 1 }, { 1 }, { 0 } };
-        for (int i = 0; i < 50000; i++) {
-            int index = (int) (Math.random() * 4);
-            nn.train(inputs[index], targets[index]);
-        }
+        // double[][] inputs = { { 0, 0 }, { 0, 1 }, { 1, 0 }, { 1, 1 } };
+        // le[][] targets = { { 0 }, { 1 }, { 1 }, { 0 } };
+        // (int i = 0; i < 50000; i++) {
+        // int index = (int) (Math.random() * 4);
+        // nn.train(inputs[index], targets[index]);
+        // }
 
         ServerSocket server = new ServerSocket(8080);
         while (true) {
-
             Socket client = server.accept();
             System.out.println("Client connected!");
             new Thread(() -> handleClient(client)).start();
